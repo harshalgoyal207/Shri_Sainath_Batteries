@@ -1,0 +1,37 @@
+.brand-landing-page .brand-visual-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+  border: 1px solid rgba(0, 102, 255, 0.15);
+  box-shadow: 0 40px 80px rgba(0, 102, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.brand-logo-mockup {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 10px;
+  display: inline-block;
+}
+
+.trust-stars {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #FFD700;
+  margin-top: 15px;
+  font-size: 1.2rem;
+  padding: 10px 20px;
+  background: var(--bg-secondary);
+  border-radius: 50px;
+}
+
+.trust-stars span {
+  color: var(--text-main);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-left: 8px;
+}

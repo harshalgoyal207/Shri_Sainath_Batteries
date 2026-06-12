@@ -1,0 +1,81 @@
+.seo-locations {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.seo-text-container {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 3rem;
+  background: var(--white);
+  background-image: radial-gradient(circle at top right, rgba(0, 102, 255, 0.03), transparent 300px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.seo-header-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 1.5rem auto;
+  background: rgba(0, 102, 255, 0.1);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 2rem;
+}
+
+.seo-text-container h2 {
+  font-size: 2rem;
+  color: var(--text-main);
+  margin-bottom: 2rem;
+  position: relative;
+  display: inline-block;
+}
+
+.seo-text-container h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+.seo-paragraphs {
+  text-align: left;
+}
+
+.seo-paragraphs p {
+  color: var(--text-muted);
+  line-height: 1.8;
+  font-size: 1.05rem;
+  margin-bottom: 1.5rem;
+}
+
+.seo-paragraphs p:last-child {
+  margin-bottom: 0;
+}
+
+.seo-paragraphs strong {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .seo-text-container {
+    padding: 1.5rem;
+  }
+  .seo-text-container h2 {
+    font-size: 1.5rem;
+  }
+  .seo-paragraphs p {
+    font-size: 0.95rem;
+  }
+}

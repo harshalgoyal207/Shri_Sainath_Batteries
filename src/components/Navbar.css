@@ -1,0 +1,334 @@
+.top-announcement {
+  background: linear-gradient(90deg, #0f172a, var(--primary), #0f172a);
+  color: var(--white);
+  height: 40px; /* Fixed height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1001;
+  letter-spacing: 0.5px;
+}
+
+.finance-tag {
+  background: var(--white);
+  color: var(--primary);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-right: 12px;
+  font-weight: 800;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.navbar {
+  position: fixed;
+  top: 40px; /* Locked below the announcement bar */
+  left: 0;
+  width: 100%;
+  padding: 12px 5%;
+  z-index: 1000;
+  transition: var(--transition-smooth);
+}
+
+.navbar.scrolled {
+  top: 40px; /* STAY below the announcement bar even when scrolling */
+  background: var(--glass-bg);
+  backdrop-filter: blur(25px);
+  padding: 8px 5%;
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.nav-logo-img {
+  height: 40px; /* Smaller logo for cleaner look */
+  width: auto;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-main {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.2rem; /* Scaled down */
+  color: var(--primary);
+  letter-spacing: -0.5px;
+}
+
+.logo-sub {
+  font-size: 0.7rem; /* Scaled down */
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--text-main);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-pill-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  color: white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-links a {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--primary);
+  transition: var(--transition-smooth);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.nav-social-icon {
+  font-size: 1.1rem;
+  color: var(--text-main);
+  transition: all 0.3s;
+}
+
+.nav-social-icon:hover {
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.nav-pill-btn.facebook {
+  background: #1877F2;
+}
+
+.nav-pill-btn.instagram {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.nav-pill-btn.whatsapp {
+  background: #25D366;
+}
+
+.nav-pill-btn.call {
+  background: var(--primary);
+}
+
+.nav-pill-btn.direction {
+  background: #000;
+}
+
+.nav-pill-btn:hover {
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  color: white;
+}
+
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  z-index: 2005; /* Lifted above the active menu overlay to be clickable */
+  padding: 5px;
+}
+
+.bar {
+  width: 28px;
+  height: 2px;
+  background: var(--primary);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 2px;
+}
+
+.bar.open:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+  background: white; /* Ensure close icon stands out brightly on dark overlay */
+}
+
+.bar.open:nth-child(2) {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.bar.open:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+  background: white; /* Ensure close icon stands out brightly on dark overlay */
+}
+
+@media (max-width: 1024px) {
+  .nav-links {
+    display: none;
+  }
+  
+  .mobile-toggle {
+    display: flex;
+  }
+
+  .nav-links.active {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #020617; /* Solid dark theme background to fully cover any scrolling text underneath */
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    z-index: 2000; /* Stacks correctly below the close button but above everything else */
+    padding: 20px;
+    animation: fadeIn 0.4s ease forwards;
+  }
+
+  .nav-links.active a {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white !important; /* Premium high legibility */
+  }
+
+  .nav-links.active a:hover {
+    color: var(--primary) !important;
+  }
+
+  .nav-actions {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-announcement {
+    font-size: 0.75rem;
+    padding: 0 10px;
+    display: flex; /* Back to flex for centering */
+    align-items: center;
+    justify-content: flex-start; /* Start from left for marquee */
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .announcement-content {
+    display: flex;
+    align-items: center;
+    padding-left: 100%;
+    animation: announcement-marquee 15s linear infinite;
+    height: 100%; /* Ensure it fills height for centering */
+  }
+
+  .finance-tag {
+    font-size: 0.6rem;
+    margin-right: 8px;
+    padding: 2px 6px;
+    flex-shrink: 0;
+  }
+
+  .logo-main {
+    font-size: 0.9rem;
+  }
+
+  .logo-sub {
+    font-size: 0.5rem;
+  }
+
+  .nav-pill-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+
+  /* Icons switch for mobile */
+  .nav-pill-btn.whatsapp, 
+  .nav-pill-btn.call, 
+  .nav-pill-btn.direction {
+    display: none;
+  }
+
+  .nav-pill-btn.facebook, 
+  .nav-pill-btn.instagram {
+    display: flex !important;
+  }
+
+  .nav-buttons {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-text {
+    display: flex !important;
+  }
+}
+
+@keyframes announcement-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
